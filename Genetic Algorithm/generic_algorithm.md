@@ -314,11 +314,12 @@ $$
 x \cdot \text{weight} \leq 20.
 $$
 
-Lets see the code in R programming. We will use library(GA) in R. You can call the function that you want to maximize is fitness function. Here the trick is that if the condition is not met then you wan simply call this function value is zero. 
+Let us see the code in R. We will use the `GA` library. The function that we want to maximize is called the fitness function. The trick here is that if the weight condition is not satisfied, then we simply return a fitness value of zero.
 
 
 ```r
 library(GA)
+
 item <- c(
   "Fresh water",
   "Canned food",
@@ -332,35 +333,39 @@ item <- c(
 )
 
 weight <- c(6, 8, 3, 2, 1, 4, 5, 1, 7)
-
 value <- c(15, 20, 10, 6, 8, 9, 7, 5, 13)
-# Here Define the condition. 
+
+# Define the weight limit.
 max_weight <- 20
 
+# Example binary vector
 x <- c(1, 0, 1, 0, 1, 0, 0, 1, 0)
 
-weight <- c(6, 8, 3, 2, 1, 4, 5, 1, 7)
-
-# Create the function here that we want to optimize
-fitness = function(x){
-  total_weight = sum(x*weight)
-  total_value = sum(x*value)
+# Create the function that we want to optimize.
+fitness <- function(x) {
+  total_weight <- sum(x * weight)
+  total_value <- sum(x * value)
   
-  if(total_weight > max_weight){
+  if (total_weight > max_weight) {
     return(0)
-  }
-  else
-  {
+  } else {
     return(total_value)
   }
 }
 
-GA <- ga(type='binary', fitness =fitness, nBits = length(item), maxiter = 300, popSize = 50)
+GA <- ga(
+  type = "binary",
+  fitness = fitness,
+  nBits = length(item),
+  maxiter = 300,
+  popSize = 50
+)
 
 summary(GA)
 
-sum(GA@solution*weight)
+sum(GA@solution * weight)
 ```
+
 This is the result of the genetic algorithm.
 
 The best solution found by the algorithm is

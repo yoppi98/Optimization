@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>generic_algorithm</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h1 id="genetic-algorithm">Genetic Algorithm</h1>
+<h2 id="overview">Overview</h2>
+<p>Here, I would like to discuss a zeroth-order optimization method
+called the <strong>genetic algorithm</strong>. The genetic algorithm is
+named after the natural selection process observed in nature. This
+process mainly consists of three steps:</p>
+<ul>
+<li>Selection</li>
+<li>Crossover</li>
+<li>Mutation</li>
+</ul>
+<p>We will now look at these steps in more detail.</p>
+<p>First, <strong>selection</strong> is similar to natural selection. In
+this process, individuals with better fitness are more likely to survive
+and be selected for the next generation. Each individual can be selected
+with a certain probability based on its fitness.</p>
+<p>Second, <strong>crossover</strong> can be thought of as reproduction
+between selected individuals. Information from two parent solutions is
+combined to create new offspring solutions.</p>
+<p>Finally, <strong>mutation</strong> occurs with a certain probability,
+just as mutations occur in nature. Mutation introduces small random
+changes to individuals, which helps maintain diversity in the population
+and prevents the algorithm from getting stuck in a local optimum.</p>
+<h2 id="simple-example">Simple Example</h2>
+<p>Let us consider the following problem. We want to maximize</p>
+<p><span class="math display">\[
+\max_{x \in D} x^2
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+D = \{0, 1, 2, \cdots, 31\}.
+\]</span></p>
+<p>Of course, we already know the answer to this problem. Since (x^2)
+becomes larger as (x) increases for nonnegative (x), the maximum occurs
+when</p>
+<p><span class="math display">\[
+x = 31.
+\]</span></p>
+<p>Now, let us solve this problem using a <strong>genetic
+algorithm</strong>.</p>
+<p>The first thing we need to decide is the number of individuals
+allowed to exist in one generation. Let us call this set (S), and
+suppose that the number of individuals in (S) is 4.</p>
+<p>For the first generation, we randomly choose some individuals from
+the domain. For example, let</p>
+<p><span class="math display">\[
+S = \{13, 21, 2, 19\}.
+\]</span></p>
+<p>Each element in (S) is called an individual, and each individual
+represents one possible solution to the optimization problem.</p>
+<p>Now we have all the necessary elements to start the first process,
+which is <strong>selection</strong>. As mentioned in the overview, we
+need some kind of probability distribution to determine which
+individuals are stronger.</p>
+<p>Here, we define the selection probability as</p>
+<p><span class="math display">\[
+P_i = \frac{S_i^2}{\sum_{i=1}^{4} S_i^2}.
+\]</span></p>
+<p>For example, if</p>
+<p><span class="math display">\[
+S = \{13, 21, 2, 19\},
+\]</span></p>
+<p>then the probability of selecting (13) is</p>
+<p><span class="math display">\[
+P_{13} = \frac{13^2}{13^2 + 21^2 + 2^2 + 19^2}.
+\]</span></p>
+<p>Similarly, the probabilities for the other individuals are calculated
+using their fitness values. Since our objective function is</p>
+<p><span class="math display">\[
+f(x) = x^2,
+\]</span></p>
+<p>larger values of (x^2) correspond to stronger individuals.</p>
+<p>After performing selection based on this probability distribution, we
+may obtain, for example,</p>
+<p><span class="math display">\[
+S = \{13, 21, 21, 19\}.
+\]</span></p>
+<p>Notice that the individual (21) appears twice because it has a
+relatively high fitness value, while the individual (2) disappears
+because it has a very low fitness value.</p>
+<p>Now, we can reproduce offspring using these selected individuals. To
+do this, we first need to express each individual in binary form. Since
+the domain is</p>
+<p><span class="math display">\[
+D = \{0, 1, 2, \cdots, 31\},
+\]</span></p>
+<p>we can represent each number using 5 bits, because</p>
+<p><span class="math display">\[
+31 = 11111_2.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+13 = 01101_2,
+\]</span></p>
+<p><span class="math display">\[
+21 = 10101_2,
+\]</span></p>
+<p><span class="math display">\[
+19 = 10011_2.
+\]</span></p>
+<p>Thus, the selected population can be written as</p>
+<p><span class="math display">\[
+S = \{01101,\ 10101,\ 10101,\ 10011\}.
+\]</span></p>
+<p><strong>Crossover</strong></p>
+<p>This step can be done as follows. First, we select pairs from the
+selected individuals. For example, suppose we pair</p>
+<p><span class="math display">\[
+13 \text{ and } 21,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+21 \text{ and } 19.
+\]</span></p>
+<p>In binary form, these are</p>
+<p><span class="math display">\[
+13 = 01101, \qquad 21 = 10101,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+21 = 10101, \qquad 19 = 10011.
+\]</span></p>
+<p>To reproduce offspring, we randomly choose a crossover point and
+exchange the bits after that point.</p>
+<p>For example, for the first pair,</p>
+<p><span class="math display">\[
+0|1101, \qquad 1|0101
+\]</span></p>
+<p>becomes</p>
+<p><span class="math display">\[
+00101, \qquad 11101.
+\]</span></p>
+<p>These binary strings correspond to</p>
+<p><span class="math display">\[
+00101 = 5,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+11101 = 29.
+\]</span></p>
+<p>Similarly, for the second pair,</p>
+<p><span class="math display">\[
+101|01, \qquad 100|11
+\]</span></p>
+<p>becomes</p>
+<p><span class="math display">\[
+10111, \qquad 10001.
+\]</span></p>
+<p>These binary strings correspond to</p>
+<p><span class="math display">\[
+10111 = 23,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+10001 = 17.
+\]</span></p>
+<p>Therefore, after the crossover step, the new offspring population
+is</p>
+<p><span class="math display">\[
+S = \{5, 29, 23, 17\}.
+\]</span></p>
+<p>This completes the crossover step.</p>
+<p><strong>Mutation</strong></p>
+<p>Next, we can apply mutation. In this step, we randomly select one or
+more bits and flip them from (0) to (1), or from (1) to (0). For
+example, suppose we select the individual</p>
+<p><span class="math display">\[
+00101.
+\]</span></p>
+<p>If we flip the first bit, then</p>
+<p><span class="math display">\[
+00101 \rightarrow 10101.
+\]</span></p>
+<p>This changes the individual from</p>
+<p><span class="math display">\[
+5 \rightarrow 21.
+\]</span></p>
+<p>Mutation is useful because it introduces randomness into the
+population. This helps the algorithm explore new possible solutions and
+reduces the chance of getting stuck in a local optimum.</p>
+<p>After mutation, we repeat the same process again:</p>
+<ol type="1">
+<li>calculate the fitness values,</li>
+<li>compute the selection probabilities,</li>
+<li>select individuals,</li>
+<li>apply crossover,</li>
+<li>apply mutation.</li>
+</ol>
+<p>By repeating these steps over many generations, stronger individuals
+are more likely to survive. Eventually, the population is expected to
+move toward the optimal solution. In this example, the optimal solution
+is</p>
+<p><span class="math display">\[
+x = 31.
+\]</span></p>
+<h2 id="application-to-the-knapsack-problem">Application to the Knapsack
+Problem</h2>
+<p>Suppose you wake up and find yourself on an island. You can see
+another island far away, but the only way to get there is by boat. Since
+the boat is small, you cannot carry too many items. However, you still
+want to carry the most useful items for your journey.</p>
+<p>You remember that you learned about the genetic algorithm at
+university, so you decide to apply it to this real-life problem.</p>
+<p>The list of items, their weights, and their values is shown below.
+Here, the value represents how important each item is for surviving the
+journey across the sea.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align: right;">Weight</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fresh water</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Canned food</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>First aid kit</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Flashlight</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Knife</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Rope</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Blanket</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Map</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Fishing rod</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+<p>Now think about the case where you cannot bring everything because
+the boat is small. Suppose the weight limit is</p>
+<p><span class="math display">\[
+20.
+\]</span></p>
+<p>However, you still want to maximize the total value of the items you
+bring.</p>
+<p>Since we are using a genetic algorithm, we need to represent each
+possible solution using a binary vector. Because there are 9 items, each
+solution is represented by a 9-dimensional vector:</p>
+<p><span class="math display">\[
+x = (x_1, x_2, x_3, \cdots, x_9),
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+x_i =
+\begin{cases}
+1, &amp; \text{if item } i \text{ is selected},\\
+0, &amp; \text{if item } i \text{ is not selected}.
+\end{cases}
+\]</span></p>
+<p>For example, one possible solution is</p>
+<p><span class="math display">\[
+x = (1,0,1,0,1,0,0,1,0).
+\]</span></p>
+<p>This means we select item 1, item 3, item 5, and item 8, while the
+other items are not selected.</p>
+<p>By representing the solution in this way, we can express the weight
+condition as</p>
+<p><span class="math display">\[
+x \cdot \text{weight} \leq 20.
+\]</span></p>
+<p>Here, (x) is the binary selection vector, and () is the vector
+containing the weight of each item.</p>
+<p>Similarly, the total value can be written as</p>
+<p><span class="math display">\[
+x \cdot \text{value}.
+\]</span></p>
+<p>Therefore, the goal of the knapsack problem is to maximize</p>
+<p><span class="math display">\[
+x \cdot \text{value}
+\]</span></p>
+<p>subject to the constraint</p>
+<p><span class="math display">\[
+x \cdot \text{weight} \leq 20.
+\]</span></p>
+<p>Let us see the code in R. We will use the <code>GA</code> library.
+The function that we want to maximize is called the fitness function.
+The trick here is that if the weight condition is not satisfied, then we
+simply return a fitness value of zero.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GA)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>item <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Fresh water&quot;</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Canned food&quot;</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;First aid kit&quot;</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Flashlight&quot;</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Knife&quot;</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Rope&quot;</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Blanket&quot;</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Map&quot;</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Fishing rod&quot;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>weight <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">7</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>value <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">10</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">13</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the weight limit.</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>max_weight <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Example binary vector</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the function that we want to optimize.</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>fitness <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  total_weight <span class="ot">&lt;-</span> <span class="fu">sum</span>(x <span class="sc">*</span> weight)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  total_value <span class="ot">&lt;-</span> <span class="fu">sum</span>(x <span class="sc">*</span> value)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (total_weight <span class="sc">&gt;</span> max_weight) {</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="dv">0</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(total_value)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>GA <span class="ot">&lt;-</span> <span class="fu">ga</span>(</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;binary&quot;</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">fitness =</span> fitness,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">nBits =</span> <span class="fu">length</span>(item),</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">maxiter =</span> <span class="dv">300</span>,</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">popSize =</span> <span class="dv">50</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(GA)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(GA<span class="sc">@</span>solution <span class="sc">*</span> weight)</span></code></pre></div>
+<p>This is the result of the genetic algorithm.</p>
+<p>The best solution found by the algorithm is</p>
+<p><span class="math display">\[
+x = (1,1,1,1,1,0,0,0,0).
+\]</span></p>
+<p>This means that we select the first five items:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align: right;">Weight</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fresh water</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Canned food</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>First aid kit</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Flashlight</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Knife</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+<p>The total weight is</p>
+<p><span class="math display">\[
+6 + 8 + 3 + 2 + 1 = 20.
+\]</span></p>
+<p>This satisfies the weight constraint because</p>
+<p><span class="math display">\[
+x \cdot \text{weight} = 20 \leq 20.
+\]</span></p>
+<p>The total value is</p>
+<p><span class="math display">\[
+15 + 20 + 10 + 6 + 8 = 59.
+\]</span></p>
+<p>Therefore, the genetic algorithm found the solution</p>
+<p><span class="math display">\[
+x = (1,1,1,1,1,0,0,0,0)
+\]</span></p>
+<p>with total weight (20) and total value (59).</p>
+<p>Here, we considered the discrete case, but the genetic algorithm can
+also be applied to continuous functions. In that case, we still need to
+define a way to represent the variables, sometimes by mapping them into
+a binary representation or another encoding method.</p>
+<p>In this document, we saw how the genetic algorithm can be applied to
+the knapsack problem. Zeroth-order optimization methods are especially
+useful when gradient-based methods are difficult or impossible to use.
+For example, they can be useful when the objective function is not
+differentiable, noisy, discrete, or very complicated.</p>
+<p>In another document, I will also discuss <strong>simulated
+annealing</strong>, which is another important zeroth-order optimization
+method.</p>
+</body>
+</html>
